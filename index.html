@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 임단협 의견 교류 | 한국외국어대학교 노동조합</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --navy:#17325E; --blue:#2B5DB8; --blue-soft:#E8EFFB; --bg:#EEF2F7; --paper:#FFFFFF;
+  --ink:#1B2433; --muted:#5E6B80; --line:#DCE4EF;
+  --amber:#8A5A10; --amber-soft:#FFF6E0; --danger:#B3342F; --ok:#1E5B4C;
+  --font:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:16px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 var(--font);word-break:keep-all}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+[hidden]{display:none!important}
+
+.site{background:var(--navy);color:#fff}
+.site .top{display:flex;align-items:flex-start;gap:12px;padding-top:22px}
+.brand{flex:1}
+.brand small{display:block;font-size:14px;opacity:.8}
+.brand h1{margin:2px 0 0;font-size:22px;line-height:1.35}
+.brand p{margin:4px 0 0;font-size:14px;opacity:.8}
+.user{display:flex;align-items:center;gap:10px;font-size:14px;padding-top:4px;white-space:nowrap}
+.user button{background:rgba(255,255,255,.14);border:0;color:#fff;border-radius:999px;padding:5px 12px;font-size:13px}
+.nav{display:flex;gap:8px;padding:16px 20px 18px;flex-wrap:wrap}
+.nav a{color:#fff;text-decoration:none;background:rgba(255,255,255,.12);padding:6px 14px;border-radius:999px;font-size:14px;font-weight:600}
+.nav a:hover{background:rgba(255,255,255,.22)}
+
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0;box-shadow:0 2px 10px rgba(23,50,94,.06)}
+.card>h2{margin:0 0 8px;font-size:20px;line-height:1.4;color:var(--navy)}
+.card h3{margin:22px 0 8px;font-size:17px;color:var(--navy)}
+.card p{margin:0 0 12px}
+.lead{color:var(--muted);font-size:15px}
+.callout{background:var(--amber-soft);border-left:4px solid var(--amber);padding:14px 16px;margin:14px 0;border-radius:0 8px 8px 0}
+.callout b{color:var(--amber)}
+
+label.f{display:block;font-weight:600;margin:14px 0 6px}
+input[type=text],input[type=tel],textarea,select{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff}
+textarea{resize:vertical;min-height:90px}
+.btn{border:1px solid var(--blue);background:var(--blue);color:#fff;padding:9px 18px;border-radius:8px;font-weight:700}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--blue)}
+.btn.small{padding:4px 12px;font-size:14px}
+.btn.danger{background:#fff;color:var(--danger);border-color:var(--danger)}
+.link{background:none;border:0;color:var(--muted);padding:0;font-size:13px;text-decoration:underline;cursor:pointer}
+.err{color:var(--danger);min-height:1.4em;margin-top:8px;font-size:15px}
+.muted{color:var(--muted);font-size:14px}
+.row{display:flex;gap:8px;margin-top:8px;justify-content:flex-end;flex-wrap:wrap}
+.login{max-width:420px}
+
+/* 안건 필터 */
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.cats button{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;
+  font-size:14px;font-weight:600;color:var(--muted)
+}
+.cats button[aria-selected=true]{border-color:var(--blue);background:var(--blue-soft);color:var(--blue)}
+.agenda-list{display:grid;gap:8px;margin-top:12px}
+.agenda-item{
+  display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;
+  border:2px solid var(--line);background:#fff;border-radius:10px;padding:12px 14px;cursor:pointer
+}
+.agenda-item:hover{border-color:#b8c9e8}
+.agenda-item[aria-selected=true]{border-color:var(--blue);background:var(--blue-soft)}
+.agenda-item .num{font-weight:800;color:var(--blue);min-width:1.6em}
+.agenda-item .ttl{flex:1;font-weight:600;line-height:1.4}
+.agenda-item .cnt{font-size:13px;color:var(--muted);white-space:nowrap}
+.cat-label{display:inline-block;font-size:12px;font-weight:700;color:var(--navy);background:var(--blue-soft);border-radius:6px;padding:2px 8px;margin-bottom:4px}
+
+/* 의견 (전부 펼침) */
+.op{border-top:1px solid var(--line);padding:14px 0}
+.op:first-child{border-top:0;padding-top:4px}
+.op .hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin-bottom:4px}
+.op .who{font-weight:700;font-size:14px}
+.op .meta{color:var(--muted);font-size:13px}
+.op .ag-tag{font-size:12px;font-weight:700;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:2px 10px}
+.op .body{white-space:pre-wrap;margin:4px 0 6px}
+.op .acts{display:flex;gap:12px;flex-wrap:wrap}
+.op.reply{margin-left:18px;padding-left:14px;border-left:3px solid var(--blue-soft)}
+.op.gone .body{color:var(--muted);font-style:italic}
+.composer{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
+.empty{color:var(--muted);padding:12px 0}
+
+footer{max-width:900px;margin:28px auto 40px;padding:0 20px;text-align:center;color:var(--muted);font-size:13px;line-height:1.8}
+footer b{color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap top">
+    <div class="brand">
+      <small>한국외국어대학교 노동조합</small>
+      <h1>2026년 임단협 의견 교류</h1>
+      <p>단체협약 집중 논의 대상 15대 안건에 대한 조합원 의견</p>
+    </div>
+    <div class="user"><span id="who"></span><button id="logout" hidden>로그아웃</button></div>
+  </div>
+  <nav class="wrap nav">
+    <a href="#notice">안내</a>
+    <a href="#agendas">안건·의견</a>
+    <a href="#loginView" id="navLogin">로그인</a>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <section class="card" id="notice">
+    <h2>의견 교류 안내</h2>
+    <p class="lead">2026년 단체협약 집중 논의 대상 15대 안건(11/27 기준)에 대해 조합원 여러분의 의견을 나눕니다.</p>
+    <div class="callout">
+      <p><b>이용 방법</b></p>
+      <p>1) 아래에서 안건을 선택합니다.<br>
+      2) 로그인 후 해당 안건에 의견을 남깁니다.<br>
+      3) 다른 조합원의 의견에 답글을 달 수 있습니다.<br>
+      작성자는 익명으로 표시됩니다. 비방·특정인 식별 가능한 내용은 삼가 주세요.</p>
+    </div>
+    <p class="muted">본 게시판은 의견 교류·참고 자료이며, 개별 의견이 곧바로 협약 조항으로 확정되지는 않습니다.</p>
+  </section>
+
+  <section class="card login" id="loginView">
+    <h2>조합원 로그인</h2>
+    <p class="lead">의견을 남기려면 이름과 휴대폰 번호 뒤 4자리로 확인해 주세요. 안건 목록과 의견은 로그인 전에도 열람할 수 있습니다.</p>
+    <form id="loginForm" autocomplete="off">
+      <label class="f" for="fName">이름</label>
+      <input id="fName" type="text" required>
+      <label class="f" for="fPhone">휴대폰 번호 뒤 4자리</label>
+      <input id="fPhone" type="tel" inputmode="numeric" maxlength="4" placeholder="예: 1234" required>
+      <div class="err" id="loginErr" role="alert"></div>
+      <button class="btn" id="loginBtn" style="width:100%;margin-top:8px">로그인</button>
+    </form>
+  </section>
+
+  <section class="card" id="agendas">
+    <h2>안건 선택</h2>
+    <p class="lead">카테고리 또는 안건을 고르면 해당 의견이 아래에 모두 펼쳐집니다.</p>
+    <div class="cats" id="cats" role="tablist"></div>
+    <div class="agenda-list" id="agendaList"></div>
+  </section>
+
+  <section class="card" id="board">
+    <h2 id="boardTitle">전체 의견</h2>
+    <p class="muted" id="boardLead">선택한 안건의 의견과 답글이 한 번에 표시됩니다.</p>
+
+    <div id="composer" class="composer" hidden>
+      <label class="f" for="newBody" style="margin-top:0">의견 작성</label>
+      <textarea id="newBody" maxlength="3000" placeholder="선택한 안건에 대한 의견을 입력하세요"></textarea>
+      <div class="row"><button class="btn" id="newBtn">의견 등록</button></div>
+      <div class="err" id="boardErr" role="alert"></div>
+    </div>
+
+    <div id="feed" style="margin-top:8px"></div>
+  </section>
+</main>
+
+<footer>
+  <b>한국외국어대학교 노동조합</b><br>
+  문의: 노동조합 사무실 | TEL 02-2173-2611
+</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, signInAnonymously, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, collection, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+/* ===== 설정 (condo와 동일 프로젝트·SALT 사용 시 조합원 명부 공유) ===== */
+const firebaseConfig = {
+  apiKey: "AIzaSyDwgx92K7dpogncskLGwq2ztRfxMlWF05k",
+  authDomain: "hufs-condo.firebaseapp.com",
+  projectId: "hufs-condo",
+  storageBucket: "hufs-condo.firebasestorage.app",
+  messagingSenderId: "12175036651",
+  appId: "1:12175036651:web:72a23d2310c03afdf92eae"
+};
+const SALT = "makingsaltforthefirsttime";
+const COL = "bargaining_opinions"; // 의견 전용 컬렉션
+
+const AGENDAS = [
+  { id:1,  cat:"근로/휴가", title:"시간단위 휴가(반반차) 도입" },
+  { id:13, cat:"근로/휴가", title:"통계 집중휴무제 시행" },
+  { id:14, cat:"근로/휴가", title:"병가 제도 개선(의원급 확대)" },
+  { id:2,  cat:"인사/평가", title:"징계 처분 기록 말소 규정 신설" },
+  { id:8,  cat:"인사/평가", title:"무기계약직 취업규칙 제정" },
+  { id:4,  cat:"수당/보상", title:"송도캠퍼스 근무자 보상안" },
+  { id:5,  cat:"수당/보상", title:"2010년 이후 임사자 차별 해소" },
+  { id:6,  cat:"수당/보상", title:"업무나눔수당 신설" },
+  { id:7,  cat:"수당/보상", title:"직무수당 추가" },
+  { id:10, cat:"복지/제도", title:"건강검진 혜택 배우자 확대" },
+  { id:11, cat:"복지/제도", title:"해외교육연수 기회 확대" },
+  { id:12, cat:"복지/제도", title:"대학원 수학 시 장학금 선감면" },
+  { id:15, cat:"복지/제도", title:"휴직 중 근속경력 인정 확대" },
+  { id:16, cat:"복지/제도", title:"배우자 동반휴직 신설" },
+  { id:17, cat:"복지/제도", title:"육아휴직 기간 확대" }
+];
+const CATS = ["전체", "근로/휴가", "인사/평가", "수당/보상", "복지/제도"];
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = d => d?.toDate ? d.toDate().toLocaleString("ko-KR",{month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit"}) : "방금";
+
+const state = {
+  me: null,
+  logging: false,
+  cat: "전체",
+  agendaId: null, // null = 전체
+  opinions: [],
+  unsub: null,
+  replyOpen: new Set(),
+  editOpen: new Set()
+};
+const drafts = {};
+
+async function sha(s){
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s));
+  return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2,"0")).join("");
+}
+
+function agendaById(id){ return AGENDAS.find(a => a.id === Number(id)); }
+
+/* ===== UI: 안건 목록 ===== */
+function renderCats(){
+  $("#cats").innerHTML = CATS.map(c =>
+    `<button type="button" role="tab" data-cat="${esc(c)}" aria-selected="${state.cat===c}">${esc(c)}</button>`
+  ).join("");
+}
+
+function renderAgendaList(){
+  const list = AGENDAS.filter(a => state.cat === "전체" || a.cat === state.cat);
+  const counts = {};
+  state.opinions.filter(o => !o.deleted && !o.parentId).forEach(o => {
+    counts[o.agendaId] = (counts[o.agendaId] || 0) + 1;
+  });
+  $("#agendaList").innerHTML = `
+    <button type="button" class="agenda-item" data-aid="" aria-selected="${state.agendaId==null}">
+      <span class="num">*</span>
+      <span class="ttl">전체 안건 의견 보기</span>
+      <span class="cnt">${state.opinions.filter(o=>!o.deleted&&!o.parentId).length}건</span>
+    </button>` + list.map(a => `
+    <button type="button" class="agenda-item" data-aid="${a.id}" aria-selected="${state.agendaId===a.id}">
+      <span class="num">${a.id}.</span>
+      <span class="ttl"><span class="cat-label">${esc(a.cat)}</span><br>${esc(a.title)}</span>
+      <span class="cnt">${counts[a.id]||0}건</span>
+    </button>`).join("");
+}
+
+/* ===== UI: 피드 (전부 펼침) ===== */
+function filteredTops(){
+  return state.opinions
+    .filter(o => !o.parentId)
+    .filter(o => state.agendaId == null || Number(o.agendaId) === Number(state.agendaId))
+    .filter(o => {
+      if (!o.deleted) return true;
+      // 삭제됐어도 살아 있는 답글이 있으면 표시
+      return state.opinions.some(r => r.parentId === o.id && !r.deleted);
+    })
+    .sort((a,b) => (b.createdAt?.toMillis?.()||0) - (a.createdAt?.toMillis?.()||0));
+}
+
+function opinionHtml(o, depth, nick){
+  const mine = !!(state.me && state.me.authorId && String(o.authorId) === String(state.me.authorId));
+  const ag = agendaById(o.agendaId);
+  const editing = state.editOpen.has(o.id);
+  const label = (nick.get(o.authorId) || "익명") + (mine ? " (나)" : "");
+  const kids = state.opinions
+    .filter(r => r.parentId === o.id)
+    .filter(r => !r.deleted || state.opinions.some(x => x.parentId === r.id && !x.deleted))
+    .sort((a,b) => (a.createdAt?.toMillis?.()||0) - (b.createdAt?.toMillis?.()||0));
+
+  let acts = "";
+  if (!editing && !o.deleted && state.me) {
+    acts = `
+      <button type="button" class="link" data-act="reply-toggle" data-id="${o.id}">답글</button>
+      ${mine ? `<button type="button" class="link" data-act="edit-toggle" data-id="${o.id}">수정</button>` : ""}
+      ${mine ? `<button type="button" class="link" data-act="del" data-id="${o.id}">삭제</button>` : ""}`;
+  }
+
+  return `<div class="op ${depth ? "reply" : ""} ${o.deleted ? "gone" : ""}" data-oid="${o.id}">
+    <div class="hd">
+      <span class="who">${esc(label)}</span>
+      <span class="meta">${fmt(o.createdAt)}</span>
+      ${depth === 0 && ag ? `<span class="ag-tag">${ag.id}. ${esc(ag.title)}</span>` : ""}
+      ${acts ? `<span class="acts">${acts}</span>` : ""}
+    </div>
+    ${editing ? `<div>
+      <textarea data-draft="e:${o.id}" maxlength="3000" style="min-height:70px"></textarea>
+      <div class="row">
+        <button type="button" class="btn ghost small" data-act="edit-cancel" data-id="${o.id}">취소</button>
+        <button type="button" class="btn small" data-act="edit-save" data-id="${o.id}">저장</button>
+      </div>
+    </div>` : `<div class="body">${o.deleted ? "삭제된 의견입니다." : esc(o.body)}</div>`}
+    ${state.replyOpen.has(o.id) && !editing && state.me ? `<div style="margin:8px 0">
+      <textarea data-draft="r:${o.id}" maxlength="2000" placeholder="답글을 입력하세요" style="min-height:60px"></textarea>
+      <div class="row"><button type="button" class="btn small" data-act="reply-send" data-id="${o.id}" data-agenda="${o.agendaId}">답글 등록</button></div>
+    </div>` : ""}
+    ${kids.map(k => opinionHtml(k, depth + 1, nick)).join("")}
+  </div>`;
+}
+
+function renderFeed(){
+  const tops = filteredTops();
+  const nick = new Map(); let n = 0;
+  state.opinions.forEach(o => { if (o.authorId && !nick.has(o.authorId)) nick.set(o.authorId, "익명" + (++n)); });
+
+  const ag = state.agendaId != null ? agendaById(state.agendaId) : null;
+  $("#boardTitle").textContent = ag ? `${ag.id}. ${ag.title}` : "전체 의견";
+  $("#boardLead").textContent = ag
+    ? `[${ag.cat}] 안건에 대한 의견·답글입니다. 클릭 없이 모두 펼쳐 보입니다.`
+    : "모든 안건의 의견이 표시됩니다. 안건을 선택하면 해당 의견만 볼 수 있습니다.";
+
+  $("#composer").hidden = !(state.me && state.agendaId != null);
+  if (state.agendaId == null && state.me) {
+    $("#boardLead").textContent += " 의견을 쓰려면 위에서 안건을 하나 선택하세요.";
+  }
+
+  const a = document.activeElement, key = a?.dataset?.draft, pos = a?.selectionStart;
+  $("#feed").innerHTML = tops.length
+    ? tops.map(o => opinionHtml(o, 0, nick)).join("")
+    : `<p class="empty">아직 의견이 없습니다. ${state.me && state.agendaId != null ? "첫 의견을 남겨 주세요." : ""}</p>`;
+
+  $$("#feed [data-draft]").forEach(t => { t.value = drafts[t.dataset.draft] || ""; });
+  if (key) {
+    const t = document.querySelector(`[data-draft="${CSS.escape(key)}"]`);
+    if (t) { t.focus(); t.setSelectionRange(pos, pos); }
+  }
+}
+
+function refresh(){
+  renderCats();
+  renderAgendaList();
+  renderFeed();
+}
+
+/* ===== 로그인 ===== */
+function setLoggedIn(on){
+  $("#logout").hidden = !on;
+  $("#who").textContent = on && state.me ? `${state.me.name}님` : "";
+  $("#navLogin").hidden = !!on;
+  $("#loginView").hidden = !!on;
+  $("#composer").hidden = !(on && state.agendaId != null);
+}
+
+$("#loginForm").onsubmit = async e => {
+  e.preventDefault();
+  const err = $("#loginErr"), btn = $("#loginBtn");
+  err.textContent = ""; btn.disabled = true; state.logging = true;
+  try {
+    const name = $("#fName").value.normalize("NFC").replace(/\s+/g,"");
+    const phone = $("#fPhone").value.replace(/\D/g,"");
+    if (!name || phone.length !== 4) throw new Error("이름과 휴대폰 번호 뒤 4자리를 입력해 주세요.");
+    const memberKey = await sha(`${SALT}|${name}|${phone}`);
+    if (auth.currentUser) await signOut(auth);
+    const { user } = await signInAnonymously(auth);
+    try {
+      await setDoc(doc(db,"sessions",user.uid), { memberKey, createdAt: serverTimestamp() });
+    } catch {
+      await signOut(auth);
+      throw new Error("일치하는 조합원 정보를 찾을 수 없습니다. 이름과 휴대폰 번호 뒤 4자리를 확인해 주세요.");
+    }
+    await enter(user);
+  } catch (ex) {
+    err.textContent = ex.message || "로그인 중 문제가 발생했습니다.";
+  } finally { btn.disabled = false; state.logging = false; }
+};
+
+$("#logout").onclick = async () => { await signOut(auth); };
+
+async function enter(user){
+  const s = await getDoc(doc(db,"sessions",user.uid));
+  if (!s.exists()) { setLoggedIn(false); return; }
+  const memberKey = s.data().memberKey;
+  const m = await getDoc(doc(db,"members",memberKey));
+  if (!m.exists()) throw new Error("member");
+  state.me = { uid:user.uid, memberKey, name:m.data().name, authorId:m.data().authorId };
+  setLoggedIn(true);
+  $("#loginForm").reset();
+  refresh();
+}
+
+function teardown(){
+  state.me = null;
+  state.replyOpen.clear();
+  state.editOpen.clear();
+  setLoggedIn(false);
+  refresh();
+}
+
+onAuthStateChanged(auth, async user => {
+  if (state.logging) return;
+  if (!user) { teardown(); return; }
+  try { await enter(user); } catch { await signOut(auth); }
+});
+
+/* ===== 실시간 의견 ===== */
+function listen(){
+  if (state.unsub) state.unsub();
+  state.unsub = onSnapshot(
+    query(collection(db, COL), orderBy("createdAt","asc")),
+    snap => {
+      state.opinions = snap.docs.map(d => ({ id:d.id, ...d.data() }));
+      refresh();
+    },
+    () => { $("#boardErr").textContent = "의견을 불러오지 못했습니다."; }
+  );
+}
+
+/* ===== 이벤트 ===== */
+$("#cats").addEventListener("click", e => {
+  const b = e.target.closest("[data-cat]"); if (!b) return;
+  state.cat = b.dataset.cat;
+  state.agendaId = null;
+  refresh();
+});
+
+$("#agendaList").addEventListener("click", e => {
+  const b = e.target.closest("[data-aid]"); if (!b) return;
+  const v = b.dataset.aid;
+  state.agendaId = v === "" ? null : Number(v);
+  refresh();
+  $("#board").scrollIntoView({ behavior:"smooth", block:"start" });
+});
+
+$("#feed").addEventListener("input", e => {
+  if (e.target.dataset.draft) drafts[e.target.dataset.draft] = e.target.value;
+});
+
+$("#feed").addEventListener("click", async e => {
+  const t = e.target.closest("[data-act]"); if (!t) return;
+  const { act, id } = t.dataset;
+  const err = $("#boardErr"); err.textContent = "";
+  try {
+    if (act === "reply-toggle") {
+      state.replyOpen.has(id) ? state.replyOpen.delete(id) : state.replyOpen.add(id);
+    } else if (act === "edit-toggle") {
+      const o = state.opinions.find(x => x.id === id);
+      if (!o || o.deleted) return;
+      state.editOpen.add(id);
+      state.replyOpen.delete(id);
+      drafts["e:"+id] = o.body || "";
+    } else if (act === "edit-cancel") {
+      state.editOpen.delete(id);
+      delete drafts["e:"+id];
+    } else if (act === "edit-save") {
+      const body = (drafts["e:"+id] || "").trim();
+      if (!body) { err.textContent = "내용을 입력해 주세요."; return; }
+      await updateDoc(doc(db, COL, id), { body });
+      state.editOpen.delete(id);
+      delete drafts["e:"+id];
+    } else if (act === "reply-send") {
+      const body = (drafts["r:"+id] || "").trim(); if (!body) return;
+      const agendaId = Number(t.dataset.agenda);
+      await addDoc(collection(db, COL), {
+        agendaId, parentId: id, body,
+        authorId: state.me.authorId,
+        createdAt: serverTimestamp(), deleted: false
+      });
+      delete drafts["r:"+id];
+      state.replyOpen.delete(id);
+    } else if (act === "del" && confirm("이 의견을 삭제할까요?")) {
+      const children = state.opinions.filter(x => x.parentId === id);
+      const hasLive = children.some(x => !x.deleted);
+      if (hasLive) {
+        await updateDoc(doc(db, COL, id), { deleted:true, body:"" });
+      } else {
+        for (const ch of children) await deleteDoc(doc(db, COL, ch.id));
+        await deleteDoc(doc(db, COL, id));
+      }
+      state.editOpen.delete(id);
+      state.replyOpen.delete(id);
+    }
+  } catch {
+    err.textContent = "처리하지 못했습니다. 로그인·권한을 확인해 주세요.";
+  }
+  refresh();
+});
+
+$("#newBtn").onclick = async () => {
+  const body = $("#newBody").value.trim(), err = $("#boardErr");
+  err.textContent = "";
+  if (!state.me) { err.textContent = "로그인이 필요합니다."; return; }
+  if (state.agendaId == null) { err.textContent = "안건을 먼저 선택해 주세요."; return; }
+  if (!body) { err.textContent = "내용을 입력해 주세요."; return; }
+  $("#newBtn").disabled = true;
+  try {
+    await addDoc(collection(db, COL), {
+      agendaId: state.agendaId,
+      parentId: null,
+      body,
+      authorId: state.me.authorId,
+      createdAt: serverTimestamp(),
+      deleted: false
+    });
+    $("#newBody").value = "";
+  } catch {
+    err.textContent = "등록하지 못했습니다. 잠시 후 다시 시도해 주세요.";
+  } finally { $("#newBtn").disabled = false; }
+};
+
+/* init */
+setLoggedIn(false);
+listen();
+refresh();
+</script>
+</body>
+</html>
