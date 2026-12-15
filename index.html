@@ -184,6 +184,7 @@ const SALT = "makingsaltforthefirsttime";
 const COL = "bargaining_opinions"; // 의견 전용 컬렉션
 
 const AGENDAS = [
+  { id:100, cat:"임금", title:"2026년 임금협상" },
   { id:1,  cat:"근로/휴가", title:"시간단위 휴가(반반차) 도입" },
   { id:13, cat:"근로/휴가", title:"통계 집중휴무제 시행" },
   { id:14, cat:"근로/휴가", title:"병가 제도 개선(의원급 확대)" },
@@ -200,7 +201,7 @@ const AGENDAS = [
   { id:16, cat:"복지/제도", title:"배우자 동반휴직 신설" },
   { id:17, cat:"복지/제도", title:"육아휴직 기간 확대" }
 ];
-const CATS = ["전체", "근로/휴가", "인사/평가", "수당/보상", "복지/제도"];
+const CATS = ["전체", "임금", "근로/휴가", "인사/평가", "수당/보상", "복지/제도"];
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
