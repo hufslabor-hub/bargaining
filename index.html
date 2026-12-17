@@ -56,8 +56,16 @@ textarea{resize:vertical;min-height:90px}
 .row{display:flex;gap:8px;margin-top:8px;justify-content:flex-end;flex-wrap:wrap}
 .login{max-width:420px}
 
-/* 안건 필터 */
-.cats{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+/* 안건 필터 — 카테고리 버튼 줄 상단 고정 */
+.cat-sticky{
+  position:sticky;top:0;z-index:50;
+  background:rgba(238,242,247,.96);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+  margin:0 -20px;padding:10px 20px;
+  box-shadow:0 2px 8px rgba(23,50,94,.06)
+}
+.cats{display:flex;flex-wrap:wrap;gap:8px;margin:0}
 .cats button{
   border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;
   font-size:14px;font-weight:600;color:var(--muted)
@@ -139,10 +147,13 @@ footer b{color:var(--ink)}
     </form>
   </section>
 
+  <div class="cat-sticky" id="catSticky" hidden>
+    <div class="cats" id="cats" role="tablist"></div>
+  </div>
+
   <section class="card" id="agendas" hidden>
     <h2>안건 선택</h2>
     <p class="lead">카테고리 또는 안건을 고르면 해당 의견이 아래에 모두 펼쳐집니다.</p>
-    <div class="cats" id="cats" role="tablist"></div>
     <div class="agenda-list" id="agendaList"></div>
   </section>
 
@@ -202,7 +213,7 @@ const AGENDAS = [
   { id:46, cat:"휴직 및 휴가", title:"육아휴직 기간 확대, 근속경력 인정" },
   { id:200, cat:"기타", title:"기타 안건·제안" }
 ];
-const CATS = ["전체", "임금", "조직 운영 및 인사", "임금 및 수당", "교육 및 복지", "휴직 및 휴가"];
+const CATS = ["전체", "임금", "조직 운영 및 인사", "임금 및 수당", "교육 및 복지", "휴직 및 휴가", "기타"];
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -351,6 +362,7 @@ function setLoggedIn(on){
   $("#navLogin").hidden = !!on;
   $("#navAgendas").hidden = !on;
   $("#loginView").hidden = !!on;
+  $("#catSticky").hidden = !on;
   $("#agendas").hidden = !on;
   $("#board").hidden = !on;
   $("#composer").hidden = !(on && state.agendaId != null);
