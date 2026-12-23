@@ -32,7 +32,7 @@ service cloud.firestore {
     match /bargaining_opinions/{id} {
       allow read: if true; // 로그인 전 열람 가능
       allow create: if authed()
-        && request.resource.data.keys().hasOnly(['agendaId', 'parentId', 'body', 'authorId', 'createdAt', 'deleted'])
+        && request.resource.data.keys().hasOnly(['agendaId', 'parentId', 'body', 'authorId', 'createdAt', 'deleted', 'likes'])
         && request.resource.data.authorId == myAuthorId()
         && request.resource.data.agendaId is number
         && (request.resource.data.parentId == null || request.resource.data.parentId is string)
@@ -40,9 +40,17 @@ service cloud.firestore {
         && request.resource.data.body.size() > 0
         && request.resource.data.body.size() <= 3000
         && request.resource.data.createdAt == request.time
-        && request.resource.data.deleted == false;
-      allow update: if authed() && resource.data.authorId == myAuthorId()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['deleted', 'body']);
+        && request.resource.data.deleted == false
+        && request.resource.data.likes is list
+        && request.resource.data.likes.size() == 0;
+      // 본인 글 수정·삭제 표시 / 로그인 조합원 누구나 좋아요 토글
+      allow update: if authed() && (
+        (resource.data.authorId == myAuthorId()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['deleted', 'body']))
+        ||
+        (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likes'])
+          && request.resource.data.likes is list)
+      );
       allow delete: if authed() && resource.data.authorId == myAuthorId();
     }
   }

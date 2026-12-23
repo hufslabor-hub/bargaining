@@ -91,7 +91,9 @@ textarea{resize:vertical;min-height:90px}
 .op .meta{color:var(--muted);font-size:13px}
 .op .ag-tag{font-size:13px;font-weight:700;color:var(--blue);background:var(--blue-soft);border-radius:999px;padding:2px 10px}
 .op .body{white-space:pre-wrap;margin:4px 0 6px}
-.op .acts{display:flex;gap:12px;flex-wrap:wrap}
+.op .acts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.op .acts .like{text-decoration:none;font-weight:600}
+.op .acts .like.on{color:var(--blue)}
 .op.reply{margin-left:18px;padding-left:14px;border-left:3px solid var(--blue-soft)}
 .op.gone .body{color:var(--muted);font-style:italic}
 .composer{margin-top:12px;padding-top:12px;border-top:1px dashed var(--line)}
@@ -180,7 +182,7 @@ footer b{color:var(--ink)}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import { getAuth, signInAnonymously, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, collection, query, orderBy, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, collection, query, orderBy, onSnapshot, serverTimestamp, arrayUnion, arrayRemove } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 /* ===== 설정 (condo와 동일 프로젝트·SALT 사용 시 조합원 명부 공유) ===== */
 const firebaseConfig = {
@@ -291,12 +293,18 @@ function opinionHtml(o, depth, nick){
     .filter(r => !r.deleted || state.opinions.some(x => x.parentId === r.id && !x.deleted))
     .sort((a,b) => (a.createdAt?.toMillis?.()||0) - (b.createdAt?.toMillis?.()||0));
 
+  const likes = Array.isArray(o.likes) ? o.likes : [];
+  const liked = !!(state.me && likes.some(x => String(x) === String(state.me.authorId)));
+  const likeCount = likes.length;
   let acts = "";
   if (!editing && !o.deleted && state.me) {
     acts = `
+      <button type="button" class="link like ${liked ? "on" : ""}" data-act="like" data-id="${o.id}" aria-pressed="${liked}">♥ ${likeCount || ""}</button>
       <button type="button" class="link" data-act="reply-toggle" data-id="${o.id}">답글</button>
       ${mine ? `<button type="button" class="link" data-act="edit-toggle" data-id="${o.id}">수정</button>` : ""}
       ${mine ? `<button type="button" class="link" data-act="del" data-id="${o.id}">삭제</button>` : ""}`;
+  } else if (!editing && !o.deleted && likeCount > 0) {
+    acts = `<span class="link like" style="cursor:default;text-decoration:none">♥ ${likeCount}</span>`;
   }
 
   return `<div class="op ${depth ? "reply" : ""} ${o.deleted ? "gone" : ""}" data-oid="${o.id}">
@@ -464,7 +472,17 @@ $("#feed").addEventListener("click", async e => {
   const { act, id } = t.dataset;
   const err = $("#boardErr"); err.textContent = "";
   try {
-    if (act === "reply-toggle") {
+    if (act === "like") {
+      if (!state.me) return;
+      const o = state.opinions.find(x => x.id === id);
+      if (!o || o.deleted) return;
+      const likes = Array.isArray(o.likes) ? o.likes : [];
+      const already = likes.some(x => String(x) === String(state.me.authorId));
+      await updateDoc(doc(db, COL, id), {
+        likes: already ? arrayRemove(state.me.authorId) : arrayUnion(state.me.authorId)
+      });
+      return; // onSnapshot이 갱신
+    } else if (act === "reply-toggle") {
       state.replyOpen.has(id) ? state.replyOpen.delete(id) : state.replyOpen.add(id);
     } else if (act === "edit-toggle") {
       const o = state.opinions.find(x => x.id === id);
@@ -487,7 +505,7 @@ $("#feed").addEventListener("click", async e => {
       await addDoc(collection(db, COL), {
         agendaId, parentId: id, body,
         authorId: state.me.authorId,
-        createdAt: serverTimestamp(), deleted: false
+        createdAt: serverTimestamp(), deleted: false, likes: []
       });
       delete drafts["r:"+id];
       state.replyOpen.delete(id);
@@ -523,7 +541,8 @@ $("#newBtn").onclick = async () => {
       body,
       authorId: state.me.authorId,
       createdAt: serverTimestamp(),
-      deleted: false
+      deleted: false,
+      likes: []
     });
     $("#newBody").value = "";
   } catch {
