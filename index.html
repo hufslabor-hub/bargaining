@@ -301,12 +301,12 @@ function opinionHtml(o, depth, nick){
   let acts = "";
   if (!editing && !o.deleted && state.me) {
     acts = `
-      <button type="button" class="link like ${liked ? "on" : ""}" data-act="like" data-id="${o.id}" aria-pressed="${liked}">♥ ${likeCount || ""}</button>
+      <button type="button" class="link like ${liked ? "on" : ""}" data-act="like" data-id="${o.id}" aria-pressed="${liked}">👍 ${likeCount}</button>
       <button type="button" class="link" data-act="reply-toggle" data-id="${o.id}">답글</button>
       ${mine ? `<button type="button" class="link" data-act="edit-toggle" data-id="${o.id}">수정</button>` : ""}
       ${mine ? `<button type="button" class="link" data-act="del" data-id="${o.id}">삭제</button>` : ""}`;
   } else if (!editing && !o.deleted && likeCount > 0) {
-    acts = `<span class="link like" style="cursor:default;text-decoration:none">♥ ${likeCount}</span>`;
+    acts = `<span class="link like" style="cursor:default;text-decoration:none">👍 ${likeCount}</span>`;
   }
 
   return `<div class="op ${depth ? "reply" : ""} ${o.deleted ? "gone" : ""}" data-oid="${o.id}">
@@ -475,15 +475,24 @@ $("#feed").addEventListener("click", async e => {
   const err = $("#boardErr"); err.textContent = "";
   try {
     if (act === "like") {
-      if (!state.me) return;
+      if (!state.me?.authorId) { err.textContent = "로그인 후 추천할 수 있습니다."; return; }
       const o = state.opinions.find(x => x.id === id);
       if (!o || o.deleted) return;
-      const likes = Array.isArray(o.likes) ? o.likes : [];
-      const already = likes.some(x => String(x) === String(state.me.authorId));
-      await updateDoc(doc(db, COL, id), {
-        likes: already ? arrayRemove(state.me.authorId) : arrayUnion(state.me.authorId)
-      });
-      return; // onSnapshot이 갱신
+      const prev = Array.isArray(o.likes) ? o.likes.map(String) : [];
+      const myId = String(state.me.authorId);
+      const already = prev.includes(myId);
+      const next = already ? prev.filter(x => x !== myId) : [...prev, myId];
+      o.likes = next;
+      refresh();
+      try {
+        await updateDoc(doc(db, COL, id), { likes: next });
+      } catch (e) {
+        o.likes = prev;
+        refresh();
+        err.textContent = "추천을 저장하지 못했습니다. Firestore 규칙에 likes 업데이트가 허용돼 있는지 확인해 주세요.";
+        console.error(e);
+      }
+      return;
     } else if (act === "reply-toggle") {
       state.replyOpen.has(id) ? state.replyOpen.delete(id) : state.replyOpen.add(id);
     } else if (act === "edit-toggle") {
