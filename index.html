@@ -285,7 +285,7 @@ function opinionHtml(o, depth, nick){
   const mine = !!(state.me && state.me.authorId && String(o.authorId) === String(state.me.authorId));
   const ag = agendaById(o.agendaId);
   const editing = state.editOpen.has(o.id);
-  const label = (nick.get(o.authorId) || "익명") + (mine ? " (나)" : "");
+  const label = (nick.get(o.id) || "익명") + (mine ? " (나)" : "");
   const kids = state.opinions
     .filter(r => r.parentId === o.id)
     .filter(r => !r.deleted || state.opinions.some(x => x.parentId === r.id && !x.deleted))
@@ -323,8 +323,12 @@ function opinionHtml(o, depth, nick){
 
 function renderFeed(){
   const tops = filteredTops();
+  // 글(의견·답글)마다 번호 부여 — 같은 작성자도 글마다 다른 익명 번호
   const nick = new Map(); let n = 0;
-  state.opinions.forEach(o => { if (o.authorId && !nick.has(o.authorId)) nick.set(o.authorId, "익명" + (++n)); });
+  state.opinions
+    .slice()
+    .sort((a, b) => (a.createdAt?.toMillis?.() || 0) - (b.createdAt?.toMillis?.() || 0))
+    .forEach(o => { if (o.id && !nick.has(o.id)) nick.set(o.id, "익명" + (++n)); });
 
   const ag = state.agendaId != null ? agendaById(state.agendaId) : null;
   $("#boardTitle").textContent = ag ? `${ag.id}. ${ag.title}` : "전체 의견";
